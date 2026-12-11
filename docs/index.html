@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affirmation 369 — Manifestation &amp; Spoken Ritual Tracker</title>
+  <meta name="description" content="Track your daily 3-6-9 spoken affirmations—3 times in the morning, 6 times in the afternoon, and 9 times in the evening—with custom timed reminders and Solfeggio chimes." />
+  <style>
+    :root {
+      --bg: #0F0B1E;
+      --bg-elevated: #191433;
+      --surface-variant: #261F4A;
+      --border: #382F63;
+      --gold: #FFC34D;
+      --gold-warm: #F0AC28;
+      --gold-light: #FFDE8A;
+      --indigo: #A693F5;
+      --indigo-deep: #7E66DE;
+      --rose: #FF7B95;
+      --emerald: #52D6A7;
+      --text: #F4F1FA;
+      --text-muted: #C5BED6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #24194A 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(56, 47, 99, 0.5);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 1.1rem;
+    }
+
+    .brand-badge {
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-warm));
+      color: #1E1200;
+      box-shadow: 0 8px 24px rgba(255, 195, 77, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--surface-variant);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .hero-emblem {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 24px;
+      border-radius: 26px;
+      background: #1E1235;
+      border: 1.5px solid rgba(255, 195, 77, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 40px rgba(255, 195, 77, 0.18);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 195, 77, 0.12);
+      border: 1px solid rgba(255, 195, 77, 0.35);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, #FFFFFF 20%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 32px 0;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .ritual-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .ritual-card.done {
+      border-color: rgba(82, 214, 167, 0.65);
+    }
+
+    .ritual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ritual-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .count-badge {
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: rgba(255, 195, 77, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(255, 195, 77, 0.3);
+    }
+
+    .ritual-card.done .count-badge {
+      background: rgba(82, 214, 167, 0.16);
+      color: var(--emerald);
+      border-color: rgba(82, 214, 167, 0.45);
+    }
+
+    .freq-tag {
+      font-size: 0.8rem;
+      color: var(--indigo);
+      font-weight: 600;
+    }
+
+    .ritual-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-wrap {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      transition: width 0.3s ease;
+    }
+
+    .affirmation-box {
+      background: linear-gradient(145deg, var(--bg-elevated), #211942);
+      border: 1.5px solid rgba(255, 195, 77, 0.45);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .affirmation-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    .feature-icon {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .quote-card {
+      text-align: center;
+      background: rgba(25, 20, 51, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      margin: 24px 0 48px;
+    }
+
+    .quote-text {
+      font-style: italic;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 8px;
+    }
+
+    .quote-author {
+      color: var(--gold-warm);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(56, 47, 99, 0.5);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        display: none;
+      }
+      .hero {
+        padding-top: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-badge">3-6-9</span>
+        <span>AFFIRMATION</span>
+        <span class="brand-sub">MANIFESTATION</span>
+      </div>
+      <nav>
+        <a href="#ritual-demo">Interactive Ritual</a>
+        <a href="#features">App Features</a>
+        <a id="repo-nav-link" href="#features">Android App</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-emblem" aria-hidden="true">
+        <svg width="58" height="58" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="42" stroke="#FFC34D" stroke-width="3.2"/>
+          <circle cx="50" cy="50" r="18" stroke="#FFC34D" stroke-width="2.5"/>
+          <path d="M50 8V22M50 78V92M8 50H22M78 50H92M20.3 20.3L30.2 30.2M69.8 69.8L79.7 79.7M79.7 20.3L69.8 30.2M30.2 69.8L20.3 79.7" stroke="#FFC34D" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="6" fill="#FFC34D"/>
+        </svg>
+      </div>
+      <span class="pill">Kotlin &amp; Jetpack Compose Android App</span>
+      <h1>Speak Your Reality Into Alignment with the 3-6-9 Method</h1>
+      <p>
+        Inspired by Nikola Tesla’s 3-6-9 manifestation principle, Affirmation 369 reminds you at your chosen times to speak your affirmations out loud—3 times in the morning, 6 times in the afternoon, and 9 times in the evening.
+      </p>
+      <div class="hero-actions">
+        <a href="#ritual-demo" class="btn btn-primary">Try Today's 3-6-9 Ritual</a>
+        <a id="github-repo-btn" href="#features" class="btn btn-secondary">Explore App Features</a>
+      </div>
+    </section>
+
+    <section id="ritual-demo">
+      <h2 class="section-title">Interactive 3-6-9 Ritual Preview</h2>
+      <p class="section-sub">Tap each time block below as you speak your affirmation aloud—complete with synthesized Solfeggio chimes.</p>
+
+      <div class="affirmation-box">
+        <div style="font-size: 0.78rem; font-weight: 800; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase;">Active Affirmation</div>
+        <div id="active-affirmation-display" style="font-size: 1.25rem; font-weight: 700; margin-top: 8px;">
+          "I am a powerful creator, and everything I desire is flowing into my life right now."
+        </div>
+        <div class="affirmation-controls">
+          <input id="affirmation-input" type="text" placeholder="Enter your own present-tense affirmation..." aria-label="Custom affirmation" />
+          <button type="button" class="btn btn-secondary" onclick="updateAffirmation()">Set Affirmation</button>
+          <button type="button" class="btn btn-secondary" onclick="speakAloud()">Hear Cadence</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-header">
+          <span>Daily Manifestation Progress</span>
+          <span id="total-progress-label" style="color: var(--gold);">0 / 18 Reps (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="total-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card ritual-card" id="card-morning">
+          <div>
+            <div class="ritual-top">
+              <span class="ritual-title">Morning Ritual</span>
+              <span class="count-badge" id="badge-morning">0 / 3</span>
+            </div>
+            <div class="freq-tag">Solfeggio 528 Hz • Default 08:00 AM</div>
+            <p class="ritual-desc" style="margin-top: 10px;">Say aloud 3 times to ignite your daily intention into the universe.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary" style="flex:1;" onclick="increment('morning', 3, 528)">I Said It (+1)</button>
+            <button type="button" class="btn btn-secondary" onclick="resetSession('morning')">Reset</button>
+          </div>
+        </div>
+
+        <div class="card ritual-card" id="card-afternoon">
+          <div>
+            <div class="ritual-top">
+              <span class="ritual-title">Afternoon Focus</span>
+              <span class="count-badge" id="badge-afternoon">0 / 6</span>
+            </div>
+            <div class="freq-tag">Solfeggio 639 Hz • Default 01:00 PM</div>
+            <p class="ritual-desc" style="margin-top: 10px;">Say aloud 6 times to amplify and ground your intention mid-day.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary" style="flex:1;" onclick="increment('afternoon', 6, 639)">I Said It (+1)</button>
+            <button type="button" class="btn btn-secondary" onclick="resetSession('afternoon')">Reset</button>
+          </div>
+        </div>
+
+        <div class="card ritual-card" id="card-evening">
+          <div>
+            <div class="ritual-top">
+              <span class="ritual-title">Evening Grounding</span>
+              <span class="count-badge" id="badge-evening">0 / 9</span>
+            </div>
+            <div class="freq-tag">Solfeggio 432 Hz • Default 09:00 PM</div>
+            <p class="ritual-desc" style="margin-top: 10px;">Say aloud 9 times to imprint your manifestation into your subconscious before sleep.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary" style="flex:1;" onclick="increment('evening', 9, 432)">I Said It (+1)</button>
+            <button type="button" class="btn btn-secondary" onclick="resetSession('evening')">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Built for Daily Consistency on Android</h2>
+      <p class="section-sub">Native Kotlin, Jetpack Compose, Room local persistence, and exact AlarmManager scheduling.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="feature-icon">⏰</span>
+          <h3 style="margin-bottom: 6px;">Custom Timed Reminders</h3>
+          <p class="ritual-desc">Choose exact hours and minutes for morning (3x), afternoon (6x), and evening (9x) notifications, with boot persistence and instant test alerts.</p>
+        </div>
+
+        <div class="card">
+          <span class="feature-icon">🔔</span>
+          <h3 style="margin-bottom: 6px;">Solfeggio Audio &amp; TTS</h3>
+          <p class="ritual-desc">Synthesized 528 Hz, 639 Hz, and 432 Hz chimes on every spoken repetition, plus Text-to-Speech cadence guidance and tactile haptic feedback.</p>
+        </div>
+
+        <div class="card">
+          <span class="feature-icon">✨</span>
+          <h3 style="margin-bottom: 6px;">33 &amp; 45-Day Journey</h3>
+          <p class="ritual-desc">Track daily streaks, milestone badges, past repetition history, and daily synchronicities &amp; energy reflections in your private journal.</p>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <p class="quote-text">“If you only knew the magnificence of the 3, 6 and 9, then you would have a key to the universe.”</p>
+        <div class="quote-author">— Nikola Tesla</div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Affirmation 369 • Native Android Manifestation Tracker</p>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'affirmation_369_web_state';
+    const defaultState = {
+      affirmation: 'I am a powerful creator, and everything I desire is flowing into my life right now.',
+      morning: 0,
+      afternoon: 0,
+      evening: 0
+    };
+
+    let state = { ...defaultState };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved) state = { ...defaultState, ...saved };
+    } catch (_) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function playSolfeggioChime(freq) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+        gain.connect(ctx.destination);
+
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.connect(gain);
+        osc.start(now);
+        osc.stop(now + 1.15);
+      } catch (_) {}
+    }
+
+    function render() {
+      document.getElementById('active-affirmation-display').textContent = `"${state.affirmation}"`;
+      document.getElementById('badge-morning').textContent = `${state.morning} / 3`;
+      document.getElementById('badge-afternoon').textContent = `${state.afternoon} / 6`;
+      document.getElementById('badge-evening').textContent = `${state.evening} / 9`;
+
+      document.getElementById('card-morning').classList.toggle('done', state.morning >= 3);
+      document.getElementById('card-afternoon').classList.toggle('done', state.afternoon >= 6);
+      document.getElementById('card-evening').classList.toggle('done', state.evening >= 9);
+
+      const total = state.morning + state.afternoon + state.evening;
+      const pct = Math.round((total / 18) * 100);
+      document.getElementById('total-progress-label').textContent = `${total} / 18 Reps (${pct}%)`;
+      document.getElementById('total-progress-fill').style.width = `${pct}%`;
+    }
+
+    function increment(key, max, freq) {
+      if (state[key] < max) {
+        state[key] += 1;
+        saveState();
+        render();
+        playSolfeggioChime(freq);
+      }
+    }
+
+    function resetSession(key) {
+      state[key] = 0;
+      saveState();
+      render();
+    }
+
+    function updateAffirmation() {
+      const input = document.getElementById('affirmation-input');
+      const val = input.value.trim();
+      if (val) {
+        state.affirmation = val;
+        input.value = '';
+        saveState();
+        render();
+      }
+    }
+
+    function speakAloud() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(state.affirmation);
+        utterance.rate = 0.92;
+        utterance.pitch = 1.05;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    (function setupGitHubLink() {
+      const host = window.location.hostname;
+      if (host.endsWith('github.io')) {
+        const user = host.split('.')[0];
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        const repoUrl = pathParts.length > 0
+          ? `https://github.com/${user}/${pathParts[0]}`
+          : `https://github.com/${user}`;
+        const btn = document.getElementById('github-repo-btn');
+        const navLink = document.getElementById('repo-nav-link');
+        if (btn) {
+          btn.href = repoUrl;
+          btn.textContent = 'View on GitHub';
+        }
+        if (navLink) {
+          navLink.href = repoUrl;
+          navLink.textContent = 'GitHub Repo';
+        }
+      }
+    })();
+
+    render();
+  </script>
+</body>
+</html>
